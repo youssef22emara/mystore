@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>يوسف عمارة | متجر ببجي وفري فاير</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">YOUSSEF EMARA</div>
+  <div class="loader-sub">جاري تحميل المتجر...</div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+</div>
+
+<!-- PARTICLES -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- HEADER -->
+<header id="main-header">
+  <nav>
+    <div style="display:flex;align-items:center;gap:16px;">
+      <a href="index.html" class="logo">YOUSSEF EMARA</a>
+      <button class="lang-btn" onclick="toggleLang()">
+        <span id="lang-flag">🇪🇬</span>
+        <span class="lang-btn-text">English</span>
+      </button>
+    </div>
+    <div class="nav-links" id="desktop-nav">
+      <a href="accounts.html" class="nav-link" data-i18n="nav.market">سوق الحسابات</a>
+      <a href="#pubg-uc"      class="nav-link" data-i18n="nav.pubg-topup">شحن ببجي</a>
+      <a href="#ff-diamonds"  class="nav-link" data-i18n="nav.ff-topup">شحن فري فاير</a>
+      <a href="#buy-accounts" class="nav-link" data-i18n="nav.buy">شراء حسابات</a>
+      <a href="#contact"      class="nav-link" data-i18n="nav.contact">تواصل معنا</a>
+      <a href="admin.html"    class="nav-link admin-link" data-i18n="nav.dashboard">لوحة التحكم</a>
+    </div>
+    <button class="hamburger" id="hamburger-btn"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="accounts.html" class="nav-link" data-i18n="nav.market"     onclick="closeMobileNav()">سوق الحسابات</a>
+    <a href="#pubg-uc"      class="nav-link" data-i18n="nav.pubg-topup" onclick="closeMobileNav()">شحن ببجي</a>
+    <a href="#ff-diamonds"  class="nav-link" data-i18n="nav.ff-topup"   onclick="closeMobileNav()">شحن فري فاير</a>
+    <a href="#buy-accounts" class="nav-link" data-i18n="nav.buy"        onclick="closeMobileNav()">شراء حسابات</a>
+    <a href="#contact"      class="nav-link" data-i18n="nav.contact"    onclick="closeMobileNav()">تواصل معنا</a>
+    <a href="admin.html"    class="nav-link admin-link" data-i18n="nav.dashboard" onclick="closeMobileNav()">لوحة التحكم</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero-section" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-chars">
+    <div class="hero-char" style="background-image:url('imges/pubg/looby1.jpg')"></div>
+    <div class="hero-char" style="background-image:url('imges/freefire/looby1.jpg')"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-grid-line"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        <span data-i18n="hero.badge">المتجر الرسمي</span>
+      </div>
+      <h1 class="hero-title">
+        <span data-i18n="hero.title1">أفضل متجر لـ</span><br>
+        <span class="hl-blue">PUBG Mobile</span> &nbsp;
+        <span class="hl-green">Free Fire</span>
+      </h1>
+      <p class="hero-sub" data-i18n="hero.sub">اشتري وبيع حسابات ببجي موبايل وفري فاير بأمان وسرعة.</p>
+      <a href="accounts.html" class="hero-cta" data-i18n="hero.cta">🛒 تصفح المتجر الإلكتروني</a>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num" data-i18n="hero.stat1.num">+5K</div><div class="stat-label" data-i18n="hero.stat1.lbl">عميل راضٍ</div></div>
+        <div class="stat"><div class="stat-num" data-i18n="hero.stat2.num">+10K</div><div class="stat-label" data-i18n="hero.stat2.lbl">عملية شحن</div></div>
+        <div class="stat"><div class="stat-num" data-i18n="hero.stat3.num">100%</div><div class="stat-label" data-i18n="hero.stat3.lbl">مضمون</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-game-logo-wrap">
+        <div class="game-logo-card pubg">🎮 PUBG MOBILE</div>
+        <div style="color:#37474f;font-size:1.5rem">✕</div>
+        <div class="game-logo-card ff">🔥 FREE FIRE</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<div style="position:relative;z-index:2;max-width:1400px;margin:auto;">
+  <div class="features-strip">
+    <div class="feature-item"><div class="feature-icon">⚡</div><div class="feature-title" data-i18n="feat.1.title">شحن فوري</div><div class="feature-sub" data-i18n="feat.1.sub">خلال دقائق معدودة</div></div>
+    <div class="feature-item"><div class="feature-icon">🔒</div><div class="feature-title" data-i18n="feat.2.title">100% آمن</div><div class="feature-sub" data-i18n="feat.2.sub">جميع المعاملات مضمونة</div></div>
+    <div class="feature-item"><div class="feature-icon">💬</div><div class="feature-title" data-i18n="feat.3.title">دعم 24/7</div><div class="feature-sub" data-i18n="feat.3.sub">عبر واتساب</div></div>
+    <div class="feature-item"><div class="feature-icon">💎</div><div class="feature-title" data-i18n="feat.4.title">أفضل الأسعار</div><div class="feature-sub" data-i18n="feat.4.sub">تنافسية ومضمونة</div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- MARKET PROMO -->
+<section id="accounts-market" style="background:linear-gradient(135deg,#000 0%,#030c18 50%,#000 100%)">
+  <div class="section-inner">
+    <div class="reveal" style="display:flex;align-items:center;gap:60px;flex-wrap:wrap;">
+      <div style="flex:1;min-width:260px;">
+        <div class="section-tag" style="color:var(--blue-neon)" data-i18n="market.tag">● سوق الحسابات</div>
+        <h2 class="section-title" data-i18n="market.title">سوق الحسابات</h2>
+        <p style="color:#90a4ae;font-size:1.05rem;line-height:1.85;margin-bottom:36px;" data-i18n="market.desc">بيع وشراء حسابات ببجي وفري فاير بسهولة وأمان.</p>
+        <a href="accounts.html" class="hero-cta" style="animation:none;text-decoration:none" data-i18n="market.cta">🏪 دخول سوق الحسابات</a>
+      </div>
+      <div style="flex:1;min-width:260px;" class="market-stat-grid">
+        <div class="market-stat-card blue"><div class="market-stat-num" style="color:var(--blue-neon)">+200</div><div class="market-stat-label" data-i18n="market.stat1">حساب متاح</div></div>
+        <div class="market-stat-card green"><div class="market-stat-num" style="color:var(--green-neon)">100%</div><div class="market-stat-label" data-i18n="market.stat2">معاملات مضمونة</div></div>
+        <div class="market-stat-card blue"><div class="market-stat-num" style="color:var(--blue-neon)">⚡</div><div class="market-stat-label" data-i18n="market.stat3">تسليم فوري</div></div>
+        <div class="market-stat-card green"><div class="market-stat-num" style="color:var(--green-neon)">🔒</div><div class="market-stat-label" data-i18n="market.stat4">دفع آمن</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PUBG UC -->
+<section id="pubg-uc" style="background:linear-gradient(180deg,#000 0%,#02080f 50%,#000 100%)">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag" style="color:var(--blue-neon)" data-i18n="pubg-uc.tag">● شحن فوري</div>
+      <h2 class="section-title"><span data-i18n="pubg-uc.title">شحن شدات ببجي موبايل</span></h2>
+      <p class="section-sub" data-i18n="pubg-uc.sub">اختر الكمية المناسبة واستلم شدات ببجي فوراً بعد الدفع</p>
+    </div>
+    <div class="uc-grid reveal" id="pubg-uc-grid"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FF DIAMONDS -->
+<section id="ff-diamonds" style="background:linear-gradient(180deg,#000 0%,#020f08 50%,#000 100%)">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag" style="color:var(--green-neon)" data-i18n="ff-dia.tag">● شحن فوري</div>
+      <h2 class="section-title"><span data-i18n="ff-dia.title">شحن ألماس فري فاير</span></h2>
+      <p class="section-sub" data-i18n="ff-dia.sub">اشحن ألماس فري فاير بسرعة وأمان</p>
+    </div>
+    <div class="uc-grid reveal" id="ff-diamonds-grid"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BUY / SELL -->
+<section id="buy-accounts" style="text-align:center">
+  <div class="section-inner reveal">
+    <div class="section-tag" style="color:var(--blue-neon)" data-i18n="buysell.tag">● خدمات الحسابات</div>
+    <h2 class="section-title" data-i18n="buysell.title">شراء وبيع الحسابات</h2>
+    <p class="section-sub" data-i18n="buysell.sub">تريد تبيع أو تشتري حساب؟</p>
+    <div style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+      <a href="https://wa.me/201505990443?text=أريد شراء حساب" target="_blank" class="hero-cta" style="text-decoration:none" data-i18n="buysell.buy">🛒 أريد شراء حساب</a>
+      <a href="https://wa.me/201505990443?text=أريد بيع حساب"  target="_blank" data-i18n="buysell.sell"
+         style="display:inline-flex;align-items:center;gap:10px;background:transparent;border:2px solid var(--blue-neon);color:var(--blue-neon);font-weight:800;font-size:1.1rem;padding:14px 34px;border-radius:12px;text-decoration:none;transition:.2s"
+         onmouseover="this.style.background='rgba(0,207,255,.12)'" onmouseout="this.style.background='transparent'">💰 أريد بيع حساب</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact" style="text-align:center">
+  <div class="section-inner reveal">
+    <div class="section-tag" style="color:var(--green-neon)" data-i18n="contact.tag">● تواصل معنا</div>
+    <h2 class="section-title" data-i18n="contact.title">نحن هنا لمساعدتك</h2>
+    <p class="section-sub" data-i18n="contact.sub">للتواصل والاستفسار عن أي خدمة</p>
+    <a href="https://wa.me/201505990443" target="_blank" data-i18n="contact.btn"
+       style="display:inline-flex;align-items:center;gap:10px;background:#25d366;color:#fff;font-weight:800;font-size:1.05rem;padding:14px 32px;border-radius:12px;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:.2s"
+       onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">📱 تواصل عبر واتساب</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div><div class="footer-logo">YOUSSEF EMARA</div><p class="footer-desc" data-i18n="footer.desc">أفضل متجر لشراء شدات ببجي وفري فاير.</p></div>
+      <div>
+        <div class="footer-col-title" data-i18n="footer.quick">روابط سريعة</div>
+        <a href="accounts.html" class="footer-link" data-i18n="nav.market">سوق الحسابات</a>
+        <a href="#pubg-uc"      class="footer-link" data-i18n="nav.pubg-topup">شحن ببجي</a>
+        <a href="#ff-diamonds"  class="footer-link" data-i18n="nav.ff-topup">شحن فري فاير</a>
+      </div>
+      <div>
+        <div class="footer-col-title" data-i18n="footer.services">الخدمات</div>
+        <a href="#buy-accounts" class="footer-link" data-i18n="nav.buy">شراء حسابات</a>
+        <a href="#contact"      class="footer-link" data-i18n="nav.contact">تواصل معنا</a>
+        <a href="admin.html"    class="footer-link" data-i18n="nav.dashboard">لوحة التحكم</a>
+      </div>
+      <div>
+        <div class="footer-col-title" data-i18n="footer.payment">الدفع</div>
+        <p class="footer-desc">فودافون كاش<br><strong style="color:var(--green-neon)">01040606788</strong></p>
+      </div>
+    </div>
+    <div class="footer-bottom"><span data-i18n="footer.copy">© 2026 يوسف عمارة. جميع الحقوق محفوظة.</span></div>
+  </div>
+</footer>
+
+<a href="https://wa.me/201505990443" target="_blank" class="wa-fab">💬</a>
+
+<!-- UC BUY MODAL -->
+<div class="modal-overlay" id="buy-modal" onclick="if(event.target===this)closeUCModal()">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeUCModal()">✕</button>
+    <h3 class="modal-title" id="uc-modal-title">شراء شدات</h3>
+    <p class="modal-subtitle" id="uc-modal-amount"></p>
+    <div class="modal-transfer-note">
+      <span data-i18n="modal.transfer">💳 قم بالتحويل على فودافون كاش:</span>
+      <strong style="font-family:'Orbitron',sans-serif;font-size:1rem">01040606788</strong>
+    </div>
+    <form id="uc-form" onsubmit="submitUCOrder(event)">
+      <div class="form-group">
+        <label class="form-label" data-i18n="modal.field.id">معرّف اللاعب (ID)</label>
+        <input class="form-input" type="text" id="uc-field-id" data-i18n-ph="modal.field.id.ph" placeholder="أدخل ID" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-i18n="modal.field.name">اسم اللاعب</label>
+        <input class="form-input" type="text" id="uc-field-name" data-i18n-ph="modal.field.name.ph" placeholder="أدخل اسمك" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-i18n="modal.field.phone">رقم الدفع</label>
+        <input class="form-input" type="tel"  id="uc-field-phone" data-i18n-ph="modal.field.phone.ph" placeholder="01xxxxxxxxx" required />
+      </div>
+      <button type="submit" class="btn-submit" data-i18n="modal.submit">📤 إرسال الطلب عبر واتساب</button>
+    </form>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+const pubgUC = [
+  { amount:'60 UC',    price:'19 جنيه',    icon:'imges/pubg/us.png' },
+  { amount:'325 UC',   price:'85 جنيه',    icon:'imges/pubg/us.png' },
+  { amount:'660 UC',   price:'165 جنيه',   icon:'imges/pubg/us.png' },
+  { amount:'1800 UC',  price:'440 جنيه',   icon:'imges/pubg/us.png' },
+  { amount:'3850 UC',  price:'890 جنيه',   icon:'imges/pubg/us.png' },
+  { amount:'8100 UC',  price:'1,750 جنيه', icon:'imges/pubg/us.png' },
+];
+const ffDiamonds = [
+  { amount:'100 ألماس',  price:'25 جنيه',    icon:'imges/freefire/jewellery.png' },
+  { amount:'310 ألماس',  price:'70 جنيه',    icon:'imges/freefire/jewellery.png' },
+  { amount:'520 ألماس',  price:'115 جنيه',   icon:'imges/freefire/jewellery.png' },
+  { amount:'1060 ألماس', price:'220 جنيه',   icon:'imges/freefire/jewellery.png' },
+  { amount:'2200 ألماس', price:'440 جنيه',   icon:'imges/freefire/jewellery.png' },
+  { amount:'5600 ألماس', price:'1,050 جنيه', icon:'imges/freefire/jewellery.png' },
+];
+
+let ucActiveAmount = '', ucActiveGame = '';
+
+function renderUC(containerId, items, isFF) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = items.map(item => `
+    <div class="uc-card ${isFF?'ff-uc':''}">
+      <div class="uc-icon"><img src="${item.icon}" alt="${item.amount}" loading="lazy"></div>
+      <div class="uc-amount ${isFF?'green':''}">${item.amount}</div>
+      <div class="uc-price">${item.price}</div>
+      <button class="btn-buy ${isFF?'':'blue'}" onclick="openUCModal('${item.amount}','${item.price}','${isFF?'ff':'pubg'}')">${t('uc.btn')}</button>
+    </div>
+  `).join('');
+}
+
+function openUCModal(amount, price, game) {
+  ucActiveAmount = amount; ucActiveGame = game;
+  document.getElementById('uc-modal-title').textContent = game==='ff' ? t('modal.ff.title') : t('modal.pubg.title');
+  document.getElementById('uc-modal-amount').textContent = `${amount} — ${price}`;
+  document.getElementById('uc-form').reset();
+  document.getElementById('buy-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeUCModal() {
+  document.getElementById('buy-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function submitUCOrder(e) {
+  e.preventDefault();
+  const id=document.getElementById('uc-field-id').value.trim();
+  const name=document.getElementById('uc-field-name').value.trim();
+  const phone=document.getElementById('uc-field-phone').value.trim();
+  const game=ucActiveGame==='ff'?'فري فاير':'ببجي موبايل';
+  const msg=encodeURIComponent(`طلب جديد 🎮\nاللعبة: ${game}\nالاسم: ${name}\nID: ${id}\nرقم التحويل: ${phone}\nالكمية: ${ucActiveAmount}`);
+  window.open(`https://wa.me/201505990443?text=${msg}`,'_blank');
+  closeUCModal();
+}
+
+function onLangChange() {
+  renderUC('pubg-uc-grid', pubgUC, false);
+  renderUC('ff-diamonds-grid', ffDiamonds, true);
+}
+const _orig = window.toggleLang;
+window.toggleLang = function() { _orig(); document.getElementById('lang-flag').textContent = currentLang==='ar'?'🇪🇬':'🇺🇸'; };
+
+window.addEventListener('DOMContentLoaded', () => {
+  renderUC('pubg-uc-grid', pubgUC, false);
+  renderUC('ff-diamonds-grid', ffDiamonds, true);
+  document.getElementById('lang-flag').textContent = currentLang==='ar'?'🇪🇬':'🇺🇸';
+});
+</script>
+</body>
+</html>

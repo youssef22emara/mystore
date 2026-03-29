@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سوق الحسابات | يوسف عمارة</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">سوق الحسابات</div>
+  <div class="loader-sub">جاري التحميل...</div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+</div>
+
+<!-- PARTICLES -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- HEADER -->
+<header id="main-header">
+  <nav>
+    <div style="display:flex;align-items:center;gap:16px;">
+      <a href="index.html" class="logo">YOUSSEF EMARA</a>
+      <button class="lang-btn" onclick="toggleLang()">
+        <span id="lang-flag">🇪🇬</span>
+        <span class="lang-btn-text">English</span>
+      </button>
+    </div>
+    <div class="nav-links">
+      <a href="index.html"   class="nav-link" data-i18n="nav.home">الرئيسية</a>
+      <a href="accounts.html" class="nav-link active" data-i18n="nav.market">سوق الحسابات</a>
+      <a href="index.html#pubg-uc"     class="nav-link" data-i18n="nav.pubg-topup">شحن ببجي</a>
+      <a href="index.html#ff-diamonds" class="nav-link" data-i18n="nav.ff-topup">شحن فري فاير</a>
+      <a href="index.html#contact"     class="nav-link" data-i18n="nav.contact">تواصل معنا</a>
+      <a href="admin.html"  class="nav-link admin-link" data-i18n="nav.dashboard">لوحة التحكم</a>
+    </div>
+    <button class="hamburger" id="hamburger-btn"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="index.html"    class="nav-link" data-i18n="nav.home"       onclick="closeMobileNav()">الرئيسية</a>
+    <a href="accounts.html" class="nav-link active" data-i18n="nav.market" onclick="closeMobileNav()">سوق الحسابات</a>
+    <a href="index.html#pubg-uc"     class="nav-link" data-i18n="nav.pubg-topup" onclick="closeMobileNav()">شحن ببجي</a>
+    <a href="index.html#ff-diamonds" class="nav-link" data-i18n="nav.ff-topup"   onclick="closeMobileNav()">شحن فري فاير</a>
+    <a href="index.html#contact"     class="nav-link" data-i18n="nav.contact"    onclick="closeMobileNav()">تواصل معنا</a>
+    <a href="admin.html" class="nav-link admin-link" data-i18n="nav.dashboard"   onclick="closeMobileNav()">لوحة التحكم</a>
+  </div>
+</header>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero-section" id="hero" style="min-height:72vh;padding-top:68px;">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-line"></div>
+  <div class="hero-content" style="padding-top:60px;padding-bottom:60px;flex-wrap:wrap;">
+
+    <!-- RIGHT: Text -->
+    <div class="hero-text">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        <span data-i18n="acc.hero.badge">سوق الحسابات الرسمي</span>
+      </div>
+      <h1 class="hero-title">
+        <span data-i18n="acc.hero.title1">بيع وشراء حسابات</span><br>
+        <span class="hl-blue">PUBG Mobile</span>
+        &nbsp;<span class="hl-green">Free Fire</span>
+      </h1>
+      <p class="hero-sub" data-i18n="acc.hero.sub">أكبر سوق للحسابات في مصر. تصفح حسابات معروضة بفيديو تفصيلي وأرسل طلب الشراء مباشرةً.</p>
+      <div class="hero-trust">
+        <div class="trust-item"><span>✅</span><span data-i18n="acc.trust.1">حسابات موثوقة</span></div>
+        <div class="trust-item"><span>⚡</span><span data-i18n="acc.trust.2">تسليم فوري</span></div>
+        <div class="trust-item"><span>🔒</span><span data-i18n="acc.trust.3">دفع آمن</span></div>
+        <div class="trust-item"><span>💬</span><span data-i18n="acc.trust.4">دعم 24/7</span></div>
+      </div>
+    </div>
+
+    <!-- LEFT: Video -->
+    <div style="flex:1;min-width:280px;">
+      <div style="position:relative;width:100%;padding-top:56.25%;border-radius:16px;overflow:hidden;border:1px solid rgba(0,207,255,.2);box-shadow:var(--glow-blue);">
+        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen loading="lazy"
+          style="position:absolute;inset:0;width:100%;height:100%;border:none" title="intro"></iframe>
+      </div>
+      <p style="text-align:center;color:#607d8b;font-size:.82rem;margin-top:10px" data-i18n="acc.hero.video">فيديو تعريفي بسوق الحسابات</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ FILTER ═══ -->
+<section id="filter-section" style="padding-bottom:0">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag" style="color:var(--green-neon)" data-i18n="filter.tag">● ابحث بمزاجك</div>
+      <h2 class="section-title" data-i18n="filter.title">على مزاجك</h2>
+      <p class="section-sub" data-i18n="filter.sub">فلتر الحسابات حسب ميزانيتك، اللعبة، ومستوى السكينات</p>
+      <div class="filter-bar">
+        <div class="filter-grid">
+          <div class="filter-group">
+            <label data-i18n="filter.budget">الميزانية القصوى (جنيه)</label>
+            <input class="filter-input" type="number" id="filter-budget" data-i18n-ph="filter.budget.ph" placeholder="مثال: 2000" min="0" />
+          </div>
+          <div class="filter-group">
+            <label data-i18n="filter.game">اللعبة</label>
+            <select class="filter-select" id="filter-game">
+              <option value="all" data-i18n="filter.all">الكل</option>
+              <option value="pubg" data-i18n="filter.pubg">ببجي موبايل</option>
+              <option value="ff"   data-i18n="filter.ff">فري فاير</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label data-i18n="filter.level">مستوى الحساب (أقل من)</label>
+            <input class="filter-input" type="number" id="filter-level" data-i18n-ph="filter.level.ph" placeholder="مثال: 100" min="1" />
+          </div>
+          <div class="filter-group">
+            <label data-i18n="filter.skins">مستوى السكنات (أعلى من)</label>
+            <input class="filter-input" type="number" id="filter-skins" data-i18n-ph="filter.skins.ph" placeholder="من 1 إلى 101" min="1" max="101" />
+          </div>
+          <div class="filter-group">
+            <label>&nbsp;</label>
+            <button class="btn-search" onclick="applyFilter()" data-i18n="filter.search">🔍 ابحث الآن</button>
+          </div>
+          <div class="filter-group">
+            <label>&nbsp;</label>
+            <button class="btn-reset" onclick="resetFilter()" data-i18n="filter.reset">↺ إعادة تعيين</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PUBG ACCOUNTS ═══ -->
+<section id="pubg-section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="game-section-header">
+        <div class="game-icon pubg">🎮</div>
+        <div class="game-section-meta">
+          <div class="game-label pubg-label" data-i18n="pubg.tag">● PUBG MOBILE</div>
+          <h2><span data-i18n="pubg.title">حسابات ببجي موبايل</span></h2>
+        </div>
+        <span class="game-count pubg" id="pubg-count">0</span>
+      </div>
+    </div>
+    <div class="accounts-grid reveal" id="pubg-grid"></div>
+    <div class="empty-state" id="pubg-empty" style="display:none">
+      <div class="e-icon">🎮</div>
+      <p data-i18n="card.empty.pubg">لا توجد حسابات ببجي تطابق الفلتر</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider green"></div>
+
+<!-- ═══ FREE FIRE ACCOUNTS ═══ -->
+<section id="ff-section" style="background:linear-gradient(180deg,#000 0%,#020f08 40%,#000 100%)">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="game-section-header ff">
+        <div class="game-icon ff">🔥</div>
+        <div class="game-section-meta">
+          <div class="game-label ff-label" data-i18n="ff.tag">● FREE FIRE</div>
+          <h2><span data-i18n="ff.title">حسابات فري فاير</span></h2>
+        </div>
+        <span class="game-count ff" id="ff-count">0</span>
+      </div>
+    </div>
+    <div class="accounts-grid reveal" id="ff-grid"></div>
+    <div class="empty-state" id="ff-empty" style="display:none">
+      <div class="e-icon">🔥</div>
+      <p data-i18n="card.empty.ff">لا توجد حسابات فري فاير تطابق الفلتر</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div><div class="footer-logo">YOUSSEF EMARA</div><p class="footer-desc" data-i18n="footer.desc">أفضل متجر لشراء شدات ببجي وفري فاير.</p></div>
+      <div>
+        <div class="footer-col-title" data-i18n="footer.quick">روابط سريعة</div>
+        <a href="index.html"    class="footer-link" data-i18n="nav.home">الرئيسية</a>
+        <a href="accounts.html" class="footer-link" data-i18n="nav.market">سوق الحسابات</a>
+        <a href="admin.html"    class="footer-link" data-i18n="nav.dashboard">لوحة التحكم</a>
+      </div>
+      <div>
+        <div class="footer-col-title" data-i18n="footer.services">الخدمات</div>
+        <a href="index.html#pubg-uc"     class="footer-link" data-i18n="nav.pubg-topup">شحن ببجي</a>
+        <a href="index.html#ff-diamonds" class="footer-link" data-i18n="nav.ff-topup">شحن فري فاير</a>
+        <a href="index.html#contact"     class="footer-link" data-i18n="nav.contact">تواصل معنا</a>
+      </div>
+      <div>
+        <div class="footer-col-title" data-i18n="footer.payment">الدفع</div>
+        <p class="footer-desc">فودافون كاش<br><strong style="color:var(--green-neon)">01040606788</strong></p>
+      </div>
+    </div>
+    <div class="footer-bottom"><span data-i18n="footer.copy">© 2026 يوسف عمارة. جميع الحقوق محفوظة.</span></div>
+  </div>
+</footer>
+
+<a href="https://wa.me/201505990443" target="_blank" class="wa-fab">💬</a>
+
+<!-- ═══ REQUEST MODAL ═══ -->
+<div class="modal-overlay" id="request-modal" onclick="closeModalOutside(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+
+    <!-- FORM VIEW -->
+    <div id="modal-form-view">
+      <h3 class="modal-title" data-i18n="req.title">طلب شراء الحساب</h3>
+      <p class="modal-subtitle" id="modal-acc-info">يرجى تعبئة بياناتك</p>
+
+      <!-- Mini video preview -->
+      <div class="modal-video-preview">
+        <iframe id="modal-video-frame" src="" allowfullscreen loading="lazy" title="account preview"></iframe>
+      </div>
+
+      <form id="request-form" onsubmit="submitRequest(event)">
+        <div class="form-group">
+          <label class="form-label" data-i18n="req.wa.label">رقمك للتواصل عبر واتساب</label>
+          <input class="form-input" type="text" id="field-wa" data-i18n-ph="req.wa.ph" placeholder="مثال: 01xxxxxxxxx" />
+          <div class="form-note" data-i18n="req.wa.note">💡 أو يمكنك إدخال اسم المستخدم على تيليجرام بدلاً من الرقم</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="req.tg.label">اسم المستخدم على تيليجرام (اختياري)</label>
+          <input class="form-input" type="text" id="field-tg" data-i18n-ph="req.tg.ph" placeholder="@username" />
+          <div class="form-note" data-i18n="req.tg.note">ℹ️ ادخل username بدون @</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="req.name.label">اسمك <span style="color:#ff4466">*</span></label>
+          <input class="form-input" type="text" id="field-name" data-i18n-ph="req.name.ph" placeholder="أدخل اسمك الكامل" required />
+        </div>
+        <div class="form-error" id="form-error" data-i18n="req.error">⚠️ يرجى إدخال رقم واتساب أو اسم تيليجرام</div>
+        <button type="submit" class="btn-submit" data-i18n="req.submit">📤 إرسال الطلب</button>
+      </form>
+
+      <!-- Copy popup (Telegram case) -->
+      <div class="copy-popup" id="copy-popup">
+        <div class="copy-popup-title" data-i18n="copy.title">انسخ الرسالة التالية وأرسلها في تيليجرام:</div>
+        <div class="copy-text" id="copy-message-text"></div>
+        <button class="btn-copy" id="copy-btn" onclick="copyMessage()" data-i18n="copy.btn">نسخ الرسالة</button>
+      </div>
+    </div>
+
+    <!-- SUCCESS VIEW -->
+    <div class="modal-success" id="modal-success-view">
+      <div class="success-icon">✅</div>
+      <div class="success-title" data-i18n="req.success.title">تم إرسال طلبك!</div>
+      <p class="success-sub" data-i18n="req.success.sub">تم توجيه طلبك للإدارة. سيتواصل معك فريقنا قريباً.</p>
+      <div style="margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <button onclick="closeModal()"
+          style="padding:11px 28px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:transparent;color:#607d8b;cursor:pointer;font-family:'Tajawal',sans-serif;font-size:.95rem;transition:.2s"
+          onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#607d8b'"
+          data-i18n="req.close">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/accounts.js"></script>
+<script>
+  // sync lang flag on toggle
+  const _orig = window.toggleLang;
+  window.toggleLang = function() {
+    _orig();
+    document.getElementById('lang-flag').textContent = currentLang === 'ar' ? '🇪🇬' : '🇺🇸';
+  };
+  window.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('lang-flag').textContent = currentLang === 'ar' ? '🇪🇬' : '🇺🇸';
+  });
+</script>
+</body>
+</html>
